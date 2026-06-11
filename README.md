@@ -135,4 +135,4 @@ This project is created as a practical full-stack web development project for a 
 
 ## 👨‍💻 Author
 
-Developed by Harshit Raj.
+Developed by Harsh Raj.
