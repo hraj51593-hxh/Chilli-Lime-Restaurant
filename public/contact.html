@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Chilli Lime Restaurant in Kankarbagh, Patna. Get address, phone number, opening hours, Google Maps location, and submit your queries or feedback." />
+  <title>Contact & Help | Chilli Lime Restaurant, Patna</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/contact.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🌶️</text></svg>" />
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo">
+      <div class="logo-icon">🌶️</div>
+      <span class="logo-text">Chilli Lime</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/reservation.html">Reserve</a>
+      <a href="/contact.html" class="active">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="/login.html" class="nav-user-btn" id="nav-login-link">
+        <span>👤</span> Login
+      </a>
+      <div class="nav-user-btn" id="nav-user-menu" style="display:none; cursor:pointer;">
+        <span>👤</span>
+        <span id="nav-user-name">User</span>
+        <span>▾</span>
+        <div id="logout-btn" style="margin-left:4px; color:var(--accent-red); font-size:0.78rem;">Logout</div>
+      </div>
+      <a href="/reservation.html" class="btn btn-primary btn-sm">Reserve Table</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/">🏠 Home</a>
+  <a href="/reservation.html">📅 Reserve Table</a>
+  <a href="/login.html">👤 Login / Account</a>
+  <a href="/contact.html">📞 Contact</a>
+</div>
+
+<div class="page-content">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="contact-hero">
+    <div class="container">
+      <span class="section-eyebrow">Get in Touch</span>
+      <h1>Contact <span class="text-lime">Chilli Lime</span></h1>
+      <p>We're here to help! Reach out for reservations, queries, party bookings or just to say hello 🌶️</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ CONTACT GRID ═══════════ -->
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- ─── Left: Info Stack ─── -->
+      <div class="contact-info-stack">
+
+        <!-- Address Card -->
+        <div class="contact-card">
+          <div class="contact-card-header">
+            <div class="contact-card-icon">📍</div>
+            <h3>Our Location</h3>
+          </div>
+          <p class="detail-text">
+            A-1 Block, P.C. Colony Road,<br/>
+            Near Chandan Hero Showroom,<br/>
+            Kankarbagh, Patna – 800020, Bihar
+          </p>
+          <a href="https://maps.google.com/?q=Chilli+Lime+Kankarbagh+Patna" target="_blank" rel="noopener"
+             class="btn btn-outline btn-sm" style="margin-top:1rem; display:inline-flex;">
+            📌 Open in Google Maps
+          </a>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="contact-card">
+          <div class="contact-card-header">
+            <div class="contact-card-icon lime">📞</div>
+            <h3>Call or Write</h3>
+          </div>
+          <p class="detail-text" style="margin-bottom:0.5rem;">
+            📞 <a href="tel:+919122241515" class="detail-text">+91 91222 41515</a>
+          </p>
+          <p class="detail-text">
+            📧 <a href="mailto:hello@chillilime.in" class="detail-text">hello@chillilime.in</a>
+          </p>
+          <div style="margin-top:1rem;" class="amenities">
+            <span class="amenity-chip active">🅿️ Free Parking</span>
+            <span class="amenity-chip active">📶 Free Wi-Fi</span>
+            <span class="amenity-chip active">💨 AC Seating</span>
+            <span class="amenity-chip active">🌿 Outdoor Dining</span>
+            <span class="amenity-chip active">💳 Cards Accepted</span>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div class="contact-card">
+          <div class="contact-card-header">
+            <div class="contact-card-icon gold">🕐</div>
+            <h3>Opening Hours <span class="open-badge">Open Now</span></h3>
+          </div>
+          <table class="hours-table">
+            <tr>
+              <td>Monday – Thursday</td>
+              <td>12:00 PM – 10:00 PM</td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td>12:00 PM – 10:30 PM</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>12:00 PM – 10:30 PM</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>12:00 PM – 10:30 PM</td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- ─── Right: Help Form ─── -->
+      <div class="contact-form-card" id="contact-form-wrap">
+        <h2>Send a <span class="text-red">Message</span></h2>
+        <p class="subtitle">Fill in the form below and we'll get back to you within 24 hours.</p>
+
+        <form id="contact-form" novalidate>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="ct-name">Your Name *</label>
+              <input type="text" id="ct-name" class="form-control" placeholder="Rahul Kumar" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ct-phone">Phone / Email</label>
+              <input type="text" id="ct-phone" class="form-control" placeholder="+91 XXXXX or email" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label">What's your query about?</label>
+            <div class="issue-types">
+              <div class="issue-type">
+                <input type="radio" name="issue" id="issue-reservation" value="reservation" checked />
+                <label class="issue-type-label" for="issue-reservation">
+                  <span class="emoji">📅</span> Reservation
+                </label>
+              </div>
+              <div class="issue-type">
+                <input type="radio" name="issue" id="issue-menu" value="menu" />
+                <label class="issue-type-label" for="issue-menu">
+                  <span class="emoji">🍽️</span> Menu Query
+                </label>
+              </div>
+              <div class="issue-type">
+                <input type="radio" name="issue" id="issue-party" value="party" />
+                <label class="issue-type-label" for="issue-party">
+                  <span class="emoji">🎉</span> Party Booking
+                </label>
+              </div>
+              <div class="issue-type">
+                <input type="radio" name="issue" id="issue-payment" value="payment" />
+                <label class="issue-type-label" for="issue-payment">
+                  <span class="emoji">💳</span> Payment Issue
+                </label>
+              </div>
+              <div class="issue-type">
+                <input type="radio" name="issue" id="issue-feedback" value="feedback" />
+                <label class="issue-type-label" for="issue-feedback">
+                  <span class="emoji">⭐</span> Feedback
+                </label>
+              </div>
+              <div class="issue-type">
+                <input type="radio" name="issue" id="issue-other" value="general" />
+                <label class="issue-type-label" for="issue-other">
+                  <span class="emoji">💬</span> Other
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label" for="ct-message">Your Message *</label>
+            <textarea id="ct-message" class="form-control" rows="5"
+              placeholder="Tell us more… e.g. 'I'd like to book a table for 20 people for a birthday party on the 15th.'"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; font-size:1rem; padding:1rem;" id="contact-submit-btn">
+            📩 Send Message
+          </button>
+        </form>
+
+        <!-- Success Message -->
+        <div id="contact-success" style="display:none; text-align:center; padding:var(--space-2xl);">
+          <div style="font-size:3rem; margin-bottom:1rem;">✅</div>
+          <h3 style="margin-bottom:0.5rem;">Message Received!</h3>
+          <p style="color:var(--text-muted);">We'll get back to you within 24 hours. Thank you!</p>
+          <button class="btn btn-outline btn-sm" style="margin-top:1.5rem;"
+                  onclick="resetContactForm()">Send Another Message</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ MAP ═══════════ -->
+  <section class="map-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Find Us</span>
+        <h2 class="section-title">We're in <span class="text-red">Kankarbagh</span></h2>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3598.038!2d85.15!3d25.58!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed5989!2sChilli+Lime+Restaurant!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Chilli Lime Restaurant location map">
+        </iframe>
+        <div class="map-overlay-badge">
+          <strong>🌶️ Chilli Lime Restaurant</strong>
+          <span>A-1 Block, P.C. Colony, Kankarbagh, Patna</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FAQ ═══════════ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">FAQs</span>
+        <h2 class="section-title">Frequently Asked <span class="text-lime">Questions</span></h2>
+      </div>
+      <div class="faq-container">
+
+        <div class="faq-item" id="faq-1">
+          <div class="faq-question" onclick="toggleFaq('faq-1')">
+            <span>📅 Do you allow table reservations?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes! You can reserve a table through our website's Reservation page, call us at +91 91222 41515, or walk in. We recommend reservations during weekends and for groups of 4 or more.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-2">
+          <div class="faq-question" onclick="toggleFaq('faq-2')">
+            <span>🅿️ Is parking available?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes, free parking is available on the premises. We have ample space for both two-wheelers and cars. Parking is available during all operating hours.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-3">
+          <div class="faq-question" onclick="toggleFaq('faq-3')">
+            <span>🥗 Do you serve both veg and non-veg?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Absolutely! Our extensive menu caters to everyone. We offer a wide range of vegetarian dishes including Paneer Tikka, Veg Biryani, and Chinese dishes, alongside non-vegetarian options like Chicken Biryani, Mutton dishes, and more. All items are clearly marked on our menu.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-4">
+          <div class="faq-question" onclick="toggleFaq('faq-4')">
+            <span>💰 What is the average cost per person?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">The average cost is approximately ₹300–₹500 per person, or ₹600 for two people dining together. Individual dish prices range from ₹60 (Butter Naan) to ₹520 (Spiced Mutton Biryani), so the final bill depends on what you order.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-5">
+          <div class="faq-question" onclick="toggleFaq('faq-5')">
+            <span>🎂 Can I book for a birthday or family celebration?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes! We love hosting special occasions. When making a reservation, simply select "Birthday" or "Family Dinner" as the occasion and mention any special requirements in the notes field. Please give us at least 24 hours' advance notice for cake arrangements or decorations.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-6">
+          <div class="faq-question" onclick="toggleFaq('faq-6')">
+            <span>📶 Is Wi-Fi available?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes! We offer complimentary high-speed Wi-Fi for all our guests. Ask your server for the current password when you arrive.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-7">
+          <div class="faq-question" onclick="toggleFaq('faq-7')">
+            <span>⏰ What are your opening hours?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We are open daily from 12:00 PM to 10:00 PM on weekdays, and until 10:30 PM on Fridays, Saturdays and Sundays. We are open 7 days a week and on most public holidays.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-content -->
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">🌶️ Chilli Lime</span>
+        <p>A fine dine restaurant nestled in the heart of Kankarbagh, Patna — where bold spices meet elegant dining.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="Facebook">👍</a>
+          <a href="https://www.zomato.com/patna/chilli-lime-1-kankarbagh" target="_blank" rel="noopener" class="social-btn" aria-label="Zomato">🍽️</a>
+          <a href="tel:+919122241515" class="social-btn" aria-label="Call">📞</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/#menu-section">Our Menu</a>
+          <a href="/reservation.html">Reserve Table</a>
+          <a href="/login.html">My Account</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <div class="footer-links">
+          <a href="/#menu-section">Starters</a>
+          <a href="/#menu-section">Biryani</a>
+          <a href="/#menu-section">Chinese</a>
+          <a href="/#menu-section">Main Course</a>
+          <a href="/#menu-section">Desserts & Drinks</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <div class="footer-info">
+          <div class="footer-info-item">
+            <span>📍</span>
+            <span>A-1 Block, P.C. Colony Road, Kankarbagh, Patna – 800020</span>
+          </div>
+          <div class="footer-info-item">
+            <span>📞</span>
+            <span><a href="tel:+919122241515" style="color:var(--accent-red)">+91 91222 41515</a></span>
+          </div>
+          <div class="footer-info-item">
+            <span>🕐</span>
+            <span>12:00 PM – 10:30 PM (Daily)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Chilli Lime Restaurant. All rights reserved.</p>
+      <p>Made with ❤️ in Patna, Bihar</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/contact.js"></script>
+</body>
+</html>

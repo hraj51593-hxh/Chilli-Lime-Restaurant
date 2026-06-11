@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Login or register to Chilli Lime Restaurant. Manage your reservations, save favourite dishes, and access your personal dashboard." />
+  <title>Login / My Account | Chilli Lime Restaurant</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/login.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🌶️</text></svg>" />
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo">
+      <div class="logo-icon">🌶️</div>
+      <span class="logo-text">Chilli Lime</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/reservation.html">Reserve</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="/login.html" class="nav-user-btn active" id="nav-login-link">
+        <span>👤</span> Login
+      </a>
+      <div class="nav-user-btn" id="nav-user-menu" style="display:none; cursor:pointer;">
+        <span>👤</span>
+        <span id="nav-user-name">User</span>
+        <span>▾</span>
+        <div id="logout-btn" style="margin-left:4px; color:var(--accent-red); font-size:0.78rem;">Logout</div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/">🏠 Home</a>
+  <a href="/reservation.html">📅 Reserve Table</a>
+  <a href="/login.html">👤 Login / Account</a>
+  <a href="/contact.html">📞 Contact</a>
+</div>
+
+<!-- ═══════════ AUTH PAGE ═══════════ -->
+<div class="auth-page" id="auth-section">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <span class="brand-name">🌶️ Chilli Lime</span>
+      <span class="brand-sub">Fine Dine · Kankarbagh, Patna</span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <form class="auth-form active" id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email Address</label>
+        <input type="email" id="login-email" class="form-control" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required />
+          <button type="button" class="password-toggle" onclick="togglePwd('login-password', this)">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="login-btn">
+        Sign In →
+      </button>
+      <div class="auth-links">
+        <span>New here? <a href="#" onclick="switchTab('register')">Create account</a></span>
+        <a href="#">Forgot password?</a>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form class="auth-form" id="register-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" class="form-control" placeholder="Your full name" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Email Address</label>
+        <input type="email" id="reg-email" class="form-control" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-phone">Phone Number</label>
+        <input type="tel" id="reg-phone" class="form-control" placeholder="+91 XXXXX XXXXX" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-password">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="reg-password" class="form-control" placeholder="Min 6 characters" required />
+          <button type="button" class="password-toggle" onclick="togglePwd('reg-password', this)">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="register-btn">
+        Create Account →
+      </button>
+      <div class="auth-links">
+        <span>Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a></span>
+      </div>
+    </form>
+
+    <div class="auth-divider">Admin Access</div>
+    <div class="admin-banner">
+      🔐 Admin: <strong style="color:var(--text-primary); margin: 0 4px;">admin@chillilime.in</strong> / admin123
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DASHBOARD (shown after login) ═══════════ -->
+<div class="dashboard-page" id="dashboard-section" style="display:none;">
+  <div class="dashboard-header">
+    <div class="container">
+      <div class="dashboard-header-content">
+        <div class="dashboard-welcome">
+          <h2>Welcome back, <span id="dash-user-name" class="text-red">User</span> 👋</h2>
+          <p id="dash-user-email" class="text-muted">Loading…</p>
+        </div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="/reservation.html" class="btn btn-primary btn-sm">+ New Reservation</a>
+          <button class="btn btn-ghost btn-sm" id="dash-logout-btn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top: var(--space-2xl); padding-bottom: var(--space-3xl);">
+
+    <!-- Tabs -->
+    <div class="dashboard-tabs" id="dash-tabs">
+      <button class="dash-tab active" onclick="switchDashTab('bookings')">📅 My Reservations</button>
+      <button class="dash-tab" onclick="switchDashTab('favourites')">❤️ Favourites</button>
+      <button class="dash-tab admin-only" onclick="switchDashTab('admin-menu')" style="display:none;">🍽️ Manage Menu</button>
+      <button class="dash-tab admin-only" onclick="switchDashTab('admin-res')" style="display:none;">📋 All Reservations</button>
+      <button class="dash-tab admin-only" onclick="switchDashTab('admin-msgs')" style="display:none;">💬 Messages</button>
+    </div>
+
+    <!-- My Bookings Panel -->
+    <div class="dash-panel active" id="panel-bookings">
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>My Reservations</h3>
+          <a href="/reservation.html" class="btn btn-primary btn-sm">+ Book Table</a>
+        </div>
+        <div id="bookings-content">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Favourites Panel -->
+    <div class="dash-panel" id="panel-favourites">
+      <div id="favourites-content">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <!-- Admin: Menu Management Panel -->
+    <div class="dash-panel" id="panel-admin-menu">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xl);">
+        <h3 style="font-family:var(--font-display);">Menu Items</h3>
+        <button class="btn btn-primary btn-sm" onclick="showAddMenuModal()">+ Add Item</button>
+      </div>
+      <div class="admin-menu-grid" id="admin-menu-grid">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <!-- Admin: All Reservations Panel -->
+    <div class="dash-panel" id="panel-admin-res">
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>All Reservations</h3>
+          <span id="admin-res-count" class="text-muted" style="font-size:0.85rem;"></span>
+        </div>
+        <div id="admin-res-content">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin: Messages Panel -->
+    <div class="dash-panel" id="panel-admin-msgs">
+      <div class="table-wrap">
+        <div class="table-header"><h3>Contact Messages</h3></div>
+        <div id="admin-msgs-content">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Add Menu Modal -->
+<div class="modal-overlay" id="add-menu-modal">
+  <div class="modal" style="position:relative; max-width:520px;">
+    <button class="modal-close" onclick="closeMenuModal()">✕</button>
+    <h3 style="font-family:var(--font-display); margin-bottom:var(--space-xl);">Add Menu Item</h3>
+    <form id="add-menu-form" style="display:flex; flex-direction:column; gap:var(--space-md);">
+      <div class="form-group">
+        <label class="form-label">Dish Name *</label>
+        <input type="text" id="mi-name" class="form-control" placeholder="e.g. Paneer Tikka" required />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="mi-category" class="form-control">
+            <option>Starters</option><option>Biryani</option><option>Chinese</option>
+            <option>Main Course</option><option>Bread</option><option>Drinks</option><option>Dessert</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type</label>
+          <select id="mi-type" class="form-control">
+            <option value="veg">Veg</option><option value="nonveg">Non-Veg</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Price (₹) *</label>
+          <input type="number" id="mi-price" class="form-control" placeholder="e.g. 320" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Spice Level</label>
+          <select id="mi-spice" class="form-control">
+            <option value="mild">🌿 Mild</option><option value="medium">🌶️ Medium</option>
+            <option value="hot">🌶️🌶️ Hot</option><option value="extra-hot">🌶️🌶️🌶️ Extra Hot</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea id="mi-desc" class="form-control" rows="2" placeholder="Short description…"></textarea>
+      </div>
+      <div style="display:flex; gap:var(--space-md); align-items:center;">
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; cursor:pointer;">
+          <input type="checkbox" id="mi-bestseller" />
+          <span>⭐ Mark as Bestseller</span>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Add to Menu</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

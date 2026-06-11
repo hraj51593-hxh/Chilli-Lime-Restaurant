@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Review Chilli Lime Fine Dine Restaurant, Kankarbagh Patna. Rate food, service, ambience and cleanliness." />
+  <title>Write a Review | Chilli Lime Restaurant</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🌶️</text></svg>" />
+
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(230,57,70,0.22), transparent 32%),
+        radial-gradient(circle at top right, rgba(124,181,24,0.18), transparent 34%),
+        var(--bg-primary);
+    }
+
+    .review-page-shell {
+      min-height: 100vh;
+      padding-top: calc(var(--nav-height) + 32px);
+      padding-bottom: var(--space-3xl);
+    }
+
+    .review-page-hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto var(--space-2xl);
+      padding: 0 var(--space-lg);
+      animation: reviewFadeUp 0.6s ease both;
+    }
+
+    .review-page-hero .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-full);
+      background: rgba(230,57,70,0.12);
+      border: 1px solid rgba(230,57,70,0.28);
+      color: var(--accent-red);
+      margin-bottom: var(--space-md);
+    }
+
+    .review-page-title {
+      font-size: clamp(2.2rem, 7vw, 4.8rem);
+      line-height: 1.05;
+      margin-bottom: var(--space-md);
+    }
+
+    .review-page-title span {
+      background: linear-gradient(135deg, var(--accent-red), #ff6b6b, var(--accent-lime));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .review-page-subtitle {
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .review-page-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .review-form-card,
+    .review-info-card,
+    .latest-reviews-block {
+      background: rgba(18,18,18,0.84);
+      border: 1px solid var(--border-hover);
+      border-radius: 28px;
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(20px);
+      animation: reviewFadeUp 0.65s ease both;
+    }
+
+    .review-form-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .mini-label {
+      display: inline-flex;
+      margin-bottom: 0.35rem;
+      color: var(--accent-lime);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .review-form-top h2,
+    .review-form-top h3 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .table-pill {
+      white-space: nowrap;
+      border: 1px solid rgba(124,181,24,0.35);
+      background: rgba(124,181,24,0.12);
+      color: var(--accent-lime);
+      border-radius: var(--radius-full);
+      padding: 0.55rem 0.95rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .guest-review-form {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .review-two-col,
+    .review-rating-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .review-rating-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .optional-text {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 400;
+    }
+
+    .review-action-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .review-note {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .review-form-message {
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      margin-bottom: var(--space-sm);
+    }
+
+    .review-form-message.success {
+      background: rgba(124,181,24,0.14);
+      border-color: rgba(124,181,24,0.35);
+      color: #b6ff75;
+    }
+
+    .review-form-message.error {
+      background: rgba(230,57,70,0.14);
+      border-color: rgba(230,57,70,0.35);
+      color: #ff9ba3;
+    }
+
+    .review-info-card {
+      position: sticky;
+      top: calc(var(--nav-height) + 22px);
+    }
+
+    .review-info-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, var(--accent-red), var(--accent-lime));
+      box-shadow: var(--shadow-red);
+      margin-bottom: var(--space-lg);
+    }
+
+    .review-info-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .review-info-card p {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-lg);
+    }
+
+    .qr-link-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .qr-link-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .qr-link-box code {
+      color: var(--accent-lime);
+      font-size: 0.82rem;
+      word-break: break-word;
+    }
+
+    .review-tips {
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: var(--space-lg);
+    }
+
+    .review-tips div {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+    }
+
+    .latest-reviews-block {
+      margin-top: var(--space-xl);
+    }
+
+    .review-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .review-list-head h3 {
+      margin-top: 0.3rem;
+      font-size: 1.75rem;
+    }
+
+    .guest-reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .guest-review-card,
+    .empty-review-card {
+      background: rgba(255,255,255,0.055);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .guest-review-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-lime);
+      box-shadow: var(--shadow-md);
+    }
+
+    .guest-review-card .stars {
+      color: var(--accent-gold);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+
+    .guest-review-card p {
+      color: var(--text-secondary);
+      margin: var(--space-sm) 0 var(--space-md);
+      font-size: 0.92rem;
+    }
+
+    .guest-review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .empty-review-card {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      padding: var(--space-2xl);
+    }
+
+    @keyframes reviewFadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .review-page-layout { grid-template-columns: 1fr; }
+      .review-info-card { position: static; }
+      .review-rating-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .review-page-shell { padding-top: calc(var(--nav-height) + 20px); }
+      .review-two-col,
+      .review-rating-grid { grid-template-columns: 1fr; }
+      .review-form-top,
+      .review-list-head { flex-direction: column; align-items: flex-start; }
+      .review-form-card,
+      .review-info-card,
+      .latest-reviews-block { padding: var(--space-lg); }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo">
+      <div class="logo-icon">🌶️</div>
+      <span class="logo-text">Chilli Lime</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#menu-section">Menu</a>
+      <a href="/reservation.html">Reserve</a>
+      <a href="/review.html" class="active">Review</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="/login.html" class="nav-user-btn" id="nav-login-link"><span>👤</span> Login</a>
+      <a href="/" class="btn btn-primary btn-sm">Explore Home</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/">🏠 Home</a>
+  <a href="/#menu-section">🍽️ Menu</a>
+  <a href="/reservation.html">📅 Reserve Table</a>
+  <a href="/review.html">⭐ Review</a>
+  <a href="/contact.html">📞 Contact</a>
+</div>
+
+<main class="review-page-shell">
+  <div class="container">
+    <section class="review-page-hero">
+      <span class="section-eyebrow">⭐ Table Review</span>
+      <h1 class="review-page-title">How was your <span>Chilli Lime</span> experience?</h1>
+      <p class="review-page-subtitle">Rate our food, service, ambience and cleanliness. Your feedback helps us improve and also helps future guests choose better.</p>
+    </section>
+
+    <section class="review-page-layout">
+      <div class="review-form-card">
+        <div class="review-form-top">
+          <div>
+            <span class="mini-label">Review Form</span>
+            <h2>Share your feedback</h2>
+          </div>
+          <div class="table-pill" id="table-pill">Table: Not selected</div>
+        </div>
+
+        <form id="guest-review-form" class="guest-review-form">
+          <div class="review-two-col">
+            <div class="form-group">
+              <label class="form-label" for="reviewer-name">Your Name</label>
+              <input class="form-control" type="text" id="reviewer-name" name="name" placeholder="Enter your name" maxlength="80" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reviewer-phone">Phone / Email <span class="optional-text">optional</span></label>
+              <input class="form-control" type="text" id="reviewer-phone" name="contact" placeholder="Optional, for follow-up" maxlength="100" />
+            </div>
+          </div>
+
+          <div class="review-two-col">
+            <div class="form-group">
+              <label class="form-label" for="review-table">Table Number</label>
+              <input class="form-control" type="text" id="review-table" name="table_number" placeholder="Auto-filled from QR" maxlength="20" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="overall-rating">Overall Rating</label>
+              <select class="form-control" id="overall-rating" name="overall_rating" required>
+                <option value="5">★★★★★ Excellent</option>
+                <option value="4">★★★★ Good</option>
+                <option value="3">★★★ Average</option>
+                <option value="2">★★ Needs improvement</option>
+                <option value="1">★ Poor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="review-rating-grid">
+            <div class="form-group">
+              <label class="form-label" for="food-rating">Food</label>
+              <select class="form-control" id="food-rating" name="food_rating" required>
+                <option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="service-rating">Service</label>
+              <select class="form-control" id="service-rating" name="service_rating" required>
+                <option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ambience-rating">Ambience</label>
+              <select class="form-control" id="ambience-rating" name="ambience_rating" required>
+                <option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cleanliness-rating">Cleanliness</label>
+              <select class="form-control" id="cleanliness-rating" name="cleanliness_rating" required>
+                <option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="review-message">Your Review</label>
+            <textarea class="form-control" id="review-message" name="review_text" placeholder="Tell us about food, environment, service, staff behaviour, waiting time, or anything we can improve…" maxlength="600" required></textarea>
+          </div>
+
+          <div class="review-action-row">
+            <button class="btn btn-primary" type="submit" id="submit-review-btn">⭐ Submit Review</button>
+            <p class="review-note">No login needed. It takes less than 1 minute.</p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="review-info-card">
+        <div class="review-info-icon">📱</div>
+        <h3>Opened from table QR</h3>
+        <p>This page is made specially for QR codes placed on each table. Guests can review directly without scrolling through the homepage.</p>
+
+        <div class="review-tips">
+          <div><span>🍽️</span><span>Rate food taste, quantity and presentation.</span></div>
+          <div><span>🤝</span><span>Rate staff behaviour and service speed.</span></div>
+          <div><span>✨</span><span>Rate ambience, music and cleanliness.</span></div>
+        </div>
+
+        <div class="qr-link-box">
+          <span>Example QR link</span>
+          <code id="review-link-preview">https://chilli-lime.vercel.app/review.html?table=1</code>
+        </div>
+
+        <a href="/" class="btn btn-outline btn-sm">🏠 Go to Home</a>
+      </aside>
+    </section>
+
+    <section class="latest-reviews-block" id="latest-guest-reviews">
+      <div class="review-list-head">
+        <div>
+          <span class="section-eyebrow">Live Feedback</span>
+          <h3>Latest Guest Reviews</h3>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="refresh-reviews-btn">Refresh</button>
+      </div>
+      <div class="guest-reviews-grid" id="guest-reviews-grid"><div class="spinner"></div></div>
+    </section>
+  </div>
+</main>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script>
+(function () {
+  const reviewForm = document.getElementById("guest-review-form");
+  const reviewsGrid = document.getElementById("guest-reviews-grid");
+  const refreshBtn = document.getElementById("refresh-reviews-btn");
+  const tableInput = document.getElementById("review-table");
+  const tablePill = document.getElementById("table-pill");
+  const linkPreview = document.getElementById("review-link-preview");
+  const hamburger = document.getElementById("hamburger-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const navbar = document.getElementById("navbar");
+
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener("click", () => mobileMenu.classList.toggle("active"));
+  }
+
+  window.addEventListener("scroll", () => {
+    if (navbar) navbar.classList.toggle("scrolled", window.scrollY > 24);
+  });
+
+  function escapeHTML(value) {
+    return String(value || "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function stars(value) {
+    const rating = Math.max(1, Math.min(5, Number(value) || 5));
+    return "★".repeat(rating) + "☆".repeat(5 - rating);
+  }
+
+  function showReviewMessage(message, type = "success") {
+    const old = document.querySelector(".review-form-message");
+    if (old) old.remove();
+
+    const box = document.createElement("div");
+    box.className = `review-form-message ${type}`;
+    box.textContent = message;
+    reviewForm?.prepend(box);
+
+    setTimeout(() => box.remove(), 4600);
+  }
+
+  function applyTableFromQR() {
+    const params = new URLSearchParams(window.location.search);
+    const table = params.get("table") || params.get("table_no") || params.get("table_number") || "";
+
+    if (tableInput && table) tableInput.value = table;
+    if (tablePill) tablePill.textContent = table ? `Table: ${table}` : "Table: Not selected";
+
+    const origin = window.location.origin || "https://chilli-lime.vercel.app";
+    if (linkPreview) linkPreview.textContent = `${origin}/review.html?table=1`;
+  }
+
+  async function loadGuestReviews() {
+    if (!reviewsGrid) return;
+
+    reviewsGrid.innerHTML = `<div class="spinner"></div>`;
+
+    try {
+      const res = await fetch("/api/reviews");
+      const reviews = await res.json();
+
+      if (!Array.isArray(reviews) || reviews.length === 0) {
+        reviewsGrid.innerHTML = `<div class="empty-review-card"><span>⭐</span><h4>No reviews yet</h4><p>Be the first guest to share your experience.</p></div>`;
+        return;
+      }
+
+      reviewsGrid.innerHTML = reviews.map(review => `
+        <article class="guest-review-card">
+          <div class="stars">${stars(review.overall_rating)}</div>
+          <h4>${escapeHTML(review.name || "Guest")}</h4>
+          <p>${escapeHTML(review.review_text)}</p>
+          <div class="guest-review-meta">
+            <span>${review.table_number ? `Table ${escapeHTML(review.table_number)}` : "Guest Review"}</span>
+            <span>Food ${stars(review.food_rating)}</span>
+          </div>
+        </article>
+      `).join("");
+    } catch (error) {
+      reviewsGrid.innerHTML = `<div class="empty-review-card"><span>⚠️</span><h4>Reviews could not load</h4><p>Please try refreshing the page.</p></div>`;
+    }
+  }
+
+  if (reviewForm) {
+    reviewForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const submitBtn = document.getElementById("submit-review-btn");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+      }
+
+      const formData = new FormData(reviewForm);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch("/api/reviews", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.error || "Review submission failed");
+
+        const currentTable = tableInput ? tableInput.value : "";
+        reviewForm.reset();
+        if (tableInput && currentTable) tableInput.value = currentTable;
+
+        showReviewMessage("Thank you! Your review has been submitted successfully.", "success");
+        loadGuestReviews();
+      } catch (error) {
+        showReviewMessage(error.message || "Something went wrong. Please try again.", "error");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "⭐ Submit Review";
+        }
+      }
+    });
+  }
+
+  if (refreshBtn) refreshBtn.addEventListener("click", loadGuestReviews);
+
+  applyTableFromQR();
+  loadGuestReviews();
+})();
+</script>
+</body>
+</html>

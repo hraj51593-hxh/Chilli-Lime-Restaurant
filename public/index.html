@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chilli Lime – Fine Dine Restaurant in Kankarbagh, Patna. Explore our menu of North Indian, Chinese, Biryani, Desserts and more. Reserve your table today." />
+  <meta property="og:title" content="Chilli Lime | Fine Dine Restaurant, Kankarbagh Patna" />
+  <meta property="og:description" content="Experience fine dining with bold flavours at Chilli Lime, Kankarbagh, Patna." />
+  <title>Chilli Lime | Fine Dine Restaurant, Kankarbagh Patna</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🌶️</text></svg>" />
+
+  <style>
+    /* ===== Custom upgrade: theme switch + menu cards + animations ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      transition: background 0.45s ease, color 0.45s ease;
+    }
+
+    body.theme-light {
+      --dark-bg: #fff8ef;
+      --dark-card: rgba(255, 255, 255, 0.88);
+      --dark-card-solid: #ffffff;
+      --text-primary: #171717;
+      --text-secondary: #555555;
+      --border-color: rgba(0, 0, 0, 0.12);
+      background:
+        radial-gradient(circle at top left, rgba(255, 103, 31, 0.12), transparent 32%),
+        radial-gradient(circle at top right, rgba(126, 217, 87, 0.12), transparent 32%),
+        #fff8ef;
+      color: #171717;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary, #fff);
+      border-radius: 999px;
+      padding: 0.68rem 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.35s ease,
+        border-color 0.35s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-lime, #a3e635);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .menu-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-section::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% 5% -10%;
+      height: 260px;
+      background: radial-gradient(circle, rgba(126, 217, 87, 0.16), transparent 62%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .menu-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-search-bar,
+    .category-tabs,
+    .food-cards-grid {
+      transition: all 0.35s ease;
+    }
+
+    .menu-search-bar {
+      animation: softSlideUp 0.7s ease both;
+    }
+
+    .food-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .food-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.075);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(16px);
+      transform: translateY(0) scale(1);
+      animation: cardPop 0.45s ease both;
+      transition:
+        transform 0.32s ease,
+        box-shadow 0.32s ease,
+        border-color 0.32s ease,
+        background 0.32s ease;
+    }
+
+    body.theme-light .food-card,
+    body.theme-light .theme-toggle,
+    body.theme-light .menu-search-bar,
+    body.theme-light .review-card,
+    body.theme-light .hero-info-card,
+    body.theme-light .feature-item {
+      background: rgba(255, 255, 255, 0.84);
+      border-color: rgba(0, 0, 0, 0.10);
+      color: #171717;
+    }
+
+    .food-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 20%, rgba(255, 255, 255, 0.16), transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+
+    .food-card:hover {
+      transform: translateY(-11px) scale(1.025);
+      border-color: var(--accent-lime, #a3e635);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    .food-card:hover::after {
+      transform: translateX(120%);
+    }
+
+    .food-card:active {
+      transform: translateY(-4px) scale(0.975);
+    }
+
+    .food-img-wrap {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+    }
+
+    .food-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.55s ease, filter 0.55s ease;
+    }
+
+    .food-card:hover .food-img {
+      transform: scale(1.13) rotate(1deg);
+      filter: brightness(1.08) saturate(1.16);
+    }
+
+    .food-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      border-radius: 999px;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-red, #ef233c), var(--accent-lime, #7ed957));
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .veg-dot,
+    .nonveg-dot {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .veg-dot::before,
+    .nonveg-dot::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .veg-dot::before {
+      background: #18a558;
+    }
+
+    .nonveg-dot::before {
+      background: #d90429;
+    }
+
+    .food-info {
+      padding: 1.1rem;
+    }
+
+    .food-category {
+      margin: 0 0 0.5rem;
+      color: var(--accent-lime, #a3e635);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .food-info h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.22rem;
+      line-height: 1.25;
+      color: var(--text-primary, #fff);
+    }
+
+    .food-desc {
+      min-height: 48px;
+      margin: 0 0 1rem;
+      color: var(--text-secondary, #c9c9c9);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .food-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .food-price {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--accent-red, #ef233c);
+    }
+
+    .food-action {
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 0.95rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-red, #ef233c), var(--accent-lime, #7ed957));
+      font-weight: 800;
+      cursor: pointer;
+      transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        filter 0.22s ease;
+    }
+
+    .food-action:hover,
+    .filter-chip:hover,
+    .cat-tab:hover,
+    .btn:hover,
+    .nav-links a:hover,
+    .feature-item:hover,
+    .review-card:hover,
+    .social-btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.07);
+    }
+
+    .food-action:active,
+    .filter-chip:active,
+    .cat-tab:active,
+    .btn:active,
+    .nav-links a:active,
+    .feature-item:active,
+    .review-card:active,
+    .social-btn:active {
+      transform: scale(0.96);
+    }
+
+    .filter-chip,
+    .cat-tab,
+    .btn,
+    .nav-links a,
+    .feature-item,
+    .review-card,
+    .social-btn,
+    .hero-info-card {
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+    }
+
+    .filter-chip.active,
+    .cat-tab.active {
+      border-color: var(--accent-lime, #7ed957);
+      background: linear-gradient(135deg, rgba(239, 35, 60, 0.20), rgba(126, 217, 87, 0.20));
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+    }
+
+    .no-menu-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.2rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary, #c9c9c9);
+    }
+
+    @keyframes cardPop {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes softSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .theme-toggle {
+        padding: 0.58rem 0.78rem;
+        font-size: 0.86rem;
+      }
+
+      .food-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo">
+      <div class="logo-icon">🌶️</div>
+      <span class="logo-text">Chilli Lime</span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="active">Home</a>
+      <a href="/reservation.html">Reserve</a>
+      <a href="/review.html">Review</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="/login.html" class="nav-user-btn" id="nav-login-link">
+        <span>👤</span> Login
+      </a>
+      <div class="nav-user-btn" id="nav-user-menu" style="display:none; cursor:pointer;">
+        <span>👤</span>
+        <span id="nav-user-name">User</span>
+        <span>▾</span>
+        <div id="logout-btn" style="margin-left:4px; color:var(--accent-red); font-size:0.78rem;">Logout</div>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">🌙 Dark</button>
+      <a href="/reservation.html" class="btn btn-primary btn-sm">Reserve Table</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/">🏠 Home</a>
+  <a href="/reservation.html">📅 Reserve Table</a>
+  <a href="/login.html">👤 Login / Account</a>
+  <a href="/review.html">⭐ Review</a>
+  <a href="/contact.html">📞 Contact</a>
+  <button class="theme-toggle" id="mobile-theme-note" type="button" onclick="document.getElementById('theme-toggle')?.click()">🌗 Change Theme</button>
+</div>
+
+<div class="page-content">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-gradient"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span>⭐</span> Fine Dine Experience · Kankarbagh, Patna
+        </div>
+        <h1 class="hero-title">
+          Bold Flavours,<br>
+          <span class="brand">Unforgettable</span><br>
+          Moments.
+        </h1>
+        <p class="hero-tagline">
+          From smoky tandoor starters to fragrant biryanis and indulgent desserts — Chilli Lime is where every bite tells a story.
+        </p>
+        <div class="hero-cta">
+          <a href="/reservation.html" class="btn btn-primary btn-lg" id="hero-reserve-btn">
+            📅 Reserve Table
+          </a>
+          <a href="#menu-section" class="btn btn-outline btn-lg" id="hero-menu-btn">
+            🍽️ View Menu
+          </a>
+          <a href="tel:+919122241515" class="btn btn-ghost btn-lg" id="hero-call-btn">
+            📞 Order Now
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-value"><span class="star">★</span> 4.8</span>
+            <span class="stat-label">Average Rating</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-value">500+</span>
+            <span class="stat-label">Happy Diners</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-value">30+</span>
+            <span class="stat-label">Menu Items</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Info Cards -->
+    <div class="hero-cards">
+      <div class="hero-info-card">
+        <div class="hero-card-icon red">📍</div>
+        <div class="hero-card-text">
+          <strong>Kankarbagh, Patna</strong>
+          <span>P.C. Colony Road, A-1 Block</span>
+        </div>
+      </div>
+      <div class="hero-info-card">
+        <div class="hero-card-icon lime">🕐</div>
+        <div class="hero-card-text">
+          <strong>Open Today</strong>
+          <span>12:00 PM – 10:30 PM</span>
+        </div>
+      </div>
+      <div class="hero-info-card">
+        <div class="hero-card-icon gold">💰</div>
+        <div class="hero-card-text">
+          <strong>₹600 for Two</strong>
+          <span>Approx. ₹200 – ₹1,000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">SCROLL DOWN</div>
+  </section>
+
+  <!-- ═══════════ ABOUT STRIP ═══════════ -->
+  <section class="about-strip">
+    <div class="container">
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">🅿️</div>
+          <div class="feature-text">
+            <strong>Free Parking</strong>
+            <span>Ample parking space</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📶</div>
+          <div class="feature-text">
+            <strong>Free Wi-Fi</strong>
+            <span>High-speed internet</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🥗</div>
+          <div class="feature-text">
+            <strong>Veg & Non-Veg</strong>
+            <span>Something for everyone</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎂</div>
+          <div class="feature-text">
+            <strong>Party Booking</strong>
+            <span>Birthdays, anniversaries</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🌶️</div>
+          <div class="feature-text">
+            <strong>Spice Levels</strong>
+            <span>Mild to extra-hot</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ MENU SECTION ═══════════ -->
+  <section class="menu-section section" id="menu-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Trending Menu</span>
+        <h2 class="section-title">Popular Food with <span class="text-red">Prices</span></h2>
+        <p class="section-subtitle">Trending dishes appear by default. Search or use filters to show only matching food items.</p>
+      </div>
+
+      <!-- Search + Filter Bar -->
+      <div class="menu-search-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="menu-search" placeholder="Search dishes like biryani, paneer, mojito…" autocomplete="off" />
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Quick Filters:</span>
+          <button class="filter-chip" data-filter="veg" id="filter-veg">🟢 Veg</button>
+          <button class="filter-chip" data-filter="nonveg" id="filter-nonveg">🔴 Non-Veg</button>
+          <div class="filter-divider"></div>
+          <button class="filter-chip" data-filter="bestseller" id="filter-bestseller">⭐ Bestseller</button>
+          <button class="filter-chip" data-filter="under300" id="filter-under300">💰 Under ₹300</button>
+          <button class="filter-chip" data-filter="under600" id="filter-under600">💰 ₹300–₹600</button>
+          <button class="filter-chip" data-filter="above600" id="filter-above600">💰 ₹600+</button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs" id="category-tabs">
+        <button class="cat-tab active" data-cat="all">All</button>
+        <button class="cat-tab" data-cat="Starters">🍢 Starters</button>
+        <button class="cat-tab" data-cat="Biryani">🍛 Biryani</button>
+        <button class="cat-tab" data-cat="Chinese">🥢 Chinese</button>
+        <button class="cat-tab" data-cat="Main Course">🍲 Main Course</button>
+        <button class="cat-tab" data-cat="Bread">🫓 Bread</button>
+        <button class="cat-tab" data-cat="Drinks">🍹 Drinks</button>
+        <button class="cat-tab" data-cat="Dessert">🍮 Dessert</button>
+      </div>
+
+      <p class="menu-results-count"><span id="results-count">Loading...</span> dishes found</p>
+
+      <!-- Food Cards Grid -->
+      <div class="food-cards-grid" id="food-cards-grid">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ REVIEWS SECTION ═══════════ -->
+  <section class="reviews-section section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Reviews</span>
+        <h2 class="section-title">What Our <span class="text-lime">Guests</span> Say</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">The Hyderabadi Biryani here is absolutely divine! Rich saffron aroma, perfectly cooked mutton, and the dum technique is spot-on. This is now my go-to place for biryani in Patna.</p>
+          <div class="review-author">
+            <div class="review-avatar">R</div>
+            <div class="review-author-info">
+              <strong>Rahul Sinha</strong>
+              <span>Food Blogger, Patna</span>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">Came here for my girlfriend's birthday and the staff went above and beyond. The Chilli Lime Paneer Skewers are one-of-a-kind. The ambience is cozy and perfect for a date night!</p>
+          <div class="review-author">
+            <div class="review-avatar">A</div>
+            <div class="review-author-info">
+              <strong>Amit Kumar</strong>
+              <span>Regular Customer</span>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">Best Chinese food in Kankarbagh! The Chilli Chicken Inferno is not for the faint-hearted — super spicy and absolutely delicious. Free Wi-Fi, great service, reasonable prices.</p>
+          <div class="review-author">
+            <div class="review-avatar">P</div>
+            <div class="review-author-info">
+              <strong>Priya Verma</strong>
+              <span>Zomato Gold Member</span>
+              <div class="review-stars">★★★★☆</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-content -->
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">🌶️ Chilli Lime</span>
+        <p>A fine dine restaurant nestled in the heart of Kankarbagh, Patna — where bold spices meet elegant dining. From fragrant biryanis to fiery Chinese delicacies, every dish is crafted with love.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="Facebook">👍</a>
+          <a href="https://www.zomato.com/patna/chilli-lime-1-kankarbagh" target="_blank" rel="noopener" class="social-btn" aria-label="Zomato">🍽️</a>
+          <a href="tel:+919122241515" class="social-btn" aria-label="Call">📞</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/#menu-section">Our Menu</a>
+          <a href="/reservation.html">Reserve Table</a>
+          <a href="/login.html">My Account</a>
+          <a href="/review.html">Write a Review</a>
+          <a href="/contact.html">Contact Us</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <div class="footer-links">
+          <a href="/#menu-section">Starters</a>
+          <a href="/#menu-section">Biryani</a>
+          <a href="/#menu-section">Chinese</a>
+          <a href="/#menu-section">Main Course</a>
+          <a href="/#menu-section">Desserts & Drinks</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <div class="footer-info">
+          <div class="footer-info-item">
+            <span>📍</span>
+            <span>A-1 Block, P.C. Colony Road, Near Chandan Hero Showroom, Kankarbagh, Patna – 800020</span>
+          </div>
+          <div class="footer-info-item">
+            <span>📞</span>
+            <span><a href="tel:+919122241515" style="color:var(--accent-red)">+91 91222 41515</a></span>
+          </div>
+          <div class="footer-info-item">
+            <span>🕐</span>
+            <span>12:00 PM – 10:30 PM (Daily)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Chilli Lime Restaurant. All rights reserved.</p>
+      <p>Made with ❤️ in Patna, Bihar</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

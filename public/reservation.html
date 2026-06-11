@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reserve your table at Chilli Lime, Kankarbagh Patna. Book for birthdays, family dinners, dates and more. Indoor and outdoor seating available." />
+  <title>Reserve a Table | Chilli Lime Restaurant, Patna</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/reservation.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🌶️</text></svg>" />
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="/" class="nav-logo">
+      <div class="logo-icon">🌶️</div>
+      <span class="logo-text">Chilli Lime</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/reservation.html" class="active">Reserve</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="/login.html" class="nav-user-btn" id="nav-login-link">
+        <span>👤</span> Login
+      </a>
+      <div class="nav-user-btn" id="nav-user-menu" style="display:none; cursor:pointer;">
+        <span>👤</span>
+        <span id="nav-user-name">User</span>
+        <span>▾</span>
+        <div id="logout-btn" style="margin-left:4px; color:var(--accent-red); font-size:0.78rem;">Logout</div>
+      </div>
+      <a href="/reservation.html" class="btn btn-primary btn-sm">Reserve Table</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/">🏠 Home</a>
+  <a href="/reservation.html">📅 Reserve Table</a>
+  <a href="/login.html">👤 Login / Account</a>
+  <a href="/contact.html">📞 Contact</a>
+</div>
+
+<div class="page-content">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="reservation-hero">
+    <div class="container">
+      <span class="section-eyebrow">Book Your Experience</span>
+      <h1>Reserve Your <span class="text-red">Table</span></h1>
+      <p>Join us for an unforgettable dining experience. Fill in the details below and we'll have your table ready.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ MAIN LAYOUT ═══════════ -->
+  <div class="container">
+    <div class="reservation-layout">
+
+      <!-- ─── Reservation Form ─── -->
+      <div class="reservation-form-card" id="reservation-form-wrap">
+        <form id="reservation-form" novalidate>
+
+          <!-- Personal Details -->
+          <div class="form-section-title"><span>👤</span> Personal Details</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="res-name">Full Name *</label>
+              <input type="text" id="res-name" class="form-control" placeholder="e.g. Rahul Kumar" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="res-phone">Mobile Number *</label>
+              <input type="tel" id="res-phone" class="form-control" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label" for="res-email">Email Address</label>
+              <input type="email" id="res-email" class="form-control" placeholder="your@email.com" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Booking Details -->
+          <div class="form-section-title"><span>📅</span> Booking Details</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="res-date">Date *</label>
+              <input type="date" id="res-date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="res-time">Time Slot *</label>
+              <select id="res-time" class="form-control" required>
+                <option value="">Select a time</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="12:30">12:30 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="13:30">1:30 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="14:30">2:30 PM</option>
+                <option value="15:00">3:00 PM</option>
+                <option value="18:00">6:00 PM</option>
+                <option value="18:30">6:30 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="19:30">7:30 PM</option>
+                <option value="20:00">8:00 PM</option>
+                <option value="20:30">8:30 PM</option>
+                <option value="21:00">9:00 PM</option>
+                <option value="21:30">9:30 PM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="res-guests">Number of Guests *</label>
+              <select id="res-guests" class="form-control" required>
+                <option value="">Select guests</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+                <option value="5">5 People</option>
+                <option value="6">6 People</option>
+                <option value="7">7 People</option>
+                <option value="8">8 People</option>
+                <option value="9">9–12 People (Group)</option>
+                <option value="13">13+ People (Party)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Seating Preference -->
+          <div class="form-section-title"><span>🪑</span> Seating Preference</div>
+          <div class="seating-options" style="margin-bottom: var(--space-xl);">
+            <div class="seating-option">
+              <input type="radio" name="seating" id="seating-indoor" value="indoor" checked />
+              <label class="seating-label" for="seating-indoor">
+                <span class="seating-icon">🏠</span>
+                <div class="seating-text">
+                  <strong>Indoor</strong>
+                  <span>Air-conditioned comfort</span>
+                </div>
+              </label>
+            </div>
+            <div class="seating-option">
+              <input type="radio" name="seating" id="seating-outdoor" value="outdoor" />
+              <label class="seating-label" for="seating-outdoor">
+                <span class="seating-icon">🌿</span>
+                <div class="seating-text">
+                  <strong>Outdoor</strong>
+                  <span>Open-air experience</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Occasion -->
+          <div class="form-section-title"><span>🎉</span> What's the Occasion?</div>
+          <div class="occasion-chips" style="margin-bottom: var(--space-xl);">
+            <div class="occasion-chip">
+              <input type="radio" name="occasion" id="occ-none" value="" checked />
+              <label class="occasion-chip-label" for="occ-none">🍽️ Just Dining</label>
+            </div>
+            <div class="occasion-chip">
+              <input type="radio" name="occasion" id="occ-birthday" value="birthday" />
+              <label class="occasion-chip-label" for="occ-birthday">🎂 Birthday</label>
+            </div>
+            <div class="occasion-chip">
+              <input type="radio" name="occasion" id="occ-anniversary" value="anniversary" />
+              <label class="occasion-chip-label" for="occ-anniversary">💍 Anniversary</label>
+            </div>
+            <div class="occasion-chip">
+              <input type="radio" name="occasion" id="occ-date" value="date" />
+              <label class="occasion-chip-label" for="occ-date">❤️ Date Night</label>
+            </div>
+            <div class="occasion-chip">
+              <input type="radio" name="occasion" id="occ-family" value="family" />
+              <label class="occasion-chip-label" for="occ-family">👨‍👩‍👧 Family Dinner</label>
+            </div>
+            <div class="occasion-chip">
+              <input type="radio" name="occasion" id="occ-business" value="business" />
+              <label class="occasion-chip-label" for="occ-business">💼 Business Meal</label>
+            </div>
+            <div class="occasion-chip">
+              <input type="radio" name="occasion" id="occ-friends" value="friends" />
+              <label class="occasion-chip-label" for="occ-friends">🥳 Friends Meetup</label>
+            </div>
+          </div>
+
+          <!-- Special Request -->
+          <div class="form-section-title"><span>📝</span> Special Requests</div>
+          <div class="form-group" style="margin-bottom: var(--space-xl);">
+            <label class="form-label" for="res-note">Tell us anything special (optional)</label>
+            <textarea id="res-note" class="form-control" rows="3"
+              placeholder="e.g. Allergy info, high chair needed, birthday cake arrangement, preferred corner table…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; font-size:1rem; padding:1rem;" id="reserve-submit-btn">
+            📅 Confirm Reservation
+          </button>
+        </form>
+
+        <!-- Success State -->
+        <div class="reservation-success" id="reservation-success">
+          <div class="success-icon">✅</div>
+          <h2>Reservation Received!</h2>
+          <p style="color:var(--text-muted); margin: var(--space-md) 0;">
+            Thank you! Your table request has been received. We'll confirm shortly.
+          </p>
+          <div class="booking-id">
+            Booking ID: <span id="booking-id-display">#0000</span>
+          </div>
+          <div style="display:flex; gap:1rem; justify-content:center; margin-top:var(--space-xl); flex-wrap:wrap;">
+            <a href="/" class="btn btn-outline">🏠 Back to Home</a>
+            <a href="/login.html" class="btn btn-lime" id="view-booking-btn">👁️ View My Booking</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Sidebar ─── -->
+      <aside class="reservation-sidebar">
+
+        <!-- Restaurant Info -->
+        <div class="info-card">
+          <h3>📍 Find Us</h3>
+          <div class="info-detail">
+            <span class="info-detail-icon">🏠</span>
+            <div class="info-detail-text">
+              <strong>Address</strong>
+              <span>A-1 Block, P.C. Colony Road, Near Chandan Hero Showroom, Kankarbagh, Patna – 800020</span>
+            </div>
+          </div>
+          <div class="info-detail">
+            <span class="info-detail-icon">📞</span>
+            <div class="info-detail-text">
+              <strong>Phone</strong>
+              <span><a href="tel:+919122241515" style="color:var(--accent-red)">+91 91222 41515</a></span>
+            </div>
+          </div>
+          <div class="info-detail">
+            <span class="info-detail-icon">💰</span>
+            <div class="info-detail-text">
+              <strong>Average Cost</strong>
+              <span>₹600 for two (approx.)</span>
+            </div>
+          </div>
+          <div class="info-detail">
+            <span class="info-detail-icon">🅿️</span>
+            <div class="info-detail-text">
+              <strong>Parking</strong>
+              <span>Free parking available on premises</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timings -->
+        <div class="info-card">
+          <h3>🕐 Opening Hours</h3>
+          <div class="timing-row">
+            <span class="day">Monday – Thursday</span>
+            <span class="time">12 PM – 10 PM</span>
+          </div>
+          <div class="timing-row">
+            <span class="day">Friday – Saturday</span>
+            <span class="time">12 PM – 10:30 PM</span>
+          </div>
+          <div class="timing-row">
+            <span class="day">Sunday</span>
+            <span class="time">12 PM – 10:30 PM</span>
+          </div>
+          <div style="margin-top: var(--space-md); font-size: 0.82rem; color: var(--text-muted);">
+            <span class="open-dot"></span> Currently Open
+          </div>
+        </div>
+
+        <!-- Policy Card -->
+        <div class="info-card">
+          <h3>📋 Reservation Policy</h3>
+          <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.8;">
+            <p>• Reservation held for <strong style="color:var(--text-secondary)">15 minutes</strong> after booking time</p>
+            <p>• For groups of 8+, please call us directly</p>
+            <p>• Special occasions require <strong style="color:var(--text-secondary)">24hr notice</strong></p>
+            <p>• Cancellations accepted up to 2 hours before</p>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 Chilli Lime Restaurant · Kankarbagh, Patna</p>
+      <div>
+        <a href="/" style="color:var(--text-muted); margin-right:1.5rem;">Home</a>
+        <a href="/contact.html" style="color:var(--text-muted);">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/reservation.js"></script>
+</body>
+</html>
